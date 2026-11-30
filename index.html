@@ -199,6 +199,115 @@ pre{background:var(--soft);padding:10px;border-radius:8px;overflow-x:auto}
 @media(max-width:600px){.fbar .fx{display:none}.fbar .chips{flex:1 1 100%;order:2}.chips .fchip{white-space:normal;text-align:left}.hero-pic{display:none}.hero{padding:20px}table{font-size:13px}.who span{display:none}.sm-hide{display:none}.score{gap:6px;padding:14px 8px}.bar{grid-template-columns:minmax(0,45%) minmax(0,1fr) auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.filters select{max-width:120px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav.side,.top,.filters,.acts{display:none}.app{display:block}}
+
+/* ===== TEMA “PISCINA NOTURNA” — sobreposição visual ===== */
+:root{--bg:light-dark(#edf2f7,#050f1c);--card:light-dark(#ffffff,#0b1a2c);--line:light-dark(#dde5ee,#17304b);--soft:light-dark(#f1f5fa,#10243b);--ink:light-dark(#0b1626,#e8f1fb);--mut:light-dark(#5a6b80,#8ea3bc);--cyan:#22d3ee;--deep:#021a33;
+ --sh1:0 1px 2px rgba(2,26,51,.06),0 8px 24px -12px rgba(2,26,51,.18);--sh2:0 2px 6px rgba(2,26,51,.08),0 22px 48px -20px rgba(2,26,51,.35)}
+body{background:var(--bg) radial-gradient(1200px 500px at 85% -10%,light-dark(rgba(56,189,248,.14),rgba(56,189,248,.08)),transparent 60%) fixed;font-feature-settings:"tnum" 1}
+h1{font-weight:700;letter-spacing:-.01em}
+/* barra lateral */
+nav.side{background:linear-gradient(180deg,#021a33 0%,#032b52 55%,#021a33 100%);box-shadow:inset -1px 0 0 #0b3a66}
+nav.side::after{content:"";position:absolute;top:0;right:0;width:5px;height:100%;background:repeating-linear-gradient(180deg,#ef4444 0 10px,#f8fafc 10px 20px,#facc15 20px 30px,#f8fafc 30px 40px);opacity:.55}
+.brand{border-bottom:1px solid #0f3c69;padding-bottom:16px}.brand b{font-size:20px;letter-spacing:.01em}.brand small{color:#7dd3fc}
+nav.side h5{color:#5eb6f0;font-size:11.5px;margin-top:18px}
+nav.side a{border-radius:10px;color:#c9dcf1;transition:background .15s,color .15s,transform .15s}
+nav.side a:hover{background:rgba(56,189,248,.1);color:#fff;transform:translateX(2px)}
+nav.side a.on{background:linear-gradient(90deg,rgba(34,211,238,.22),rgba(24,95,165,.35));color:#fff;box-shadow:inset 3px 0 0 var(--gold),0 0 0 1px rgba(125,211,252,.25)}
+/* topo */
+.top{background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.search input{border-radius:12px;background:var(--card);box-shadow:var(--sh1);border-color:transparent}
+.search input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+.filters{background:transparent;border-bottom:0;padding-top:4px}
+.fchip{background:var(--card);box-shadow:var(--sh1);border-color:transparent}
+/* cartões */
+.card{border-radius:20px;border:1px solid var(--line);box-shadow:var(--sh1);padding:18px 20px;transition:box-shadow .2s}
+.card:hover{box-shadow:var(--sh2)}
+.ch h3{font-size:21px;font-weight:700}
+.kpi{border-radius:18px;border:1px solid var(--line);box-shadow:var(--sh1);padding:14px 16px;transition:transform .18s,box-shadow .18s;overflow:hidden;position:relative}
+.kpi::before{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.13),transparent 70%);pointer-events:none}
+.kpi.clk:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.kv{font:800 clamp(28px,2.6vw,40px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:-.01em;margin-top:8px;color:light-dark(#042C53,#fff)}
+.kl{font-size:12.5px;font-weight:600}
+.src{font-size:9.5px;padding:3px 6px;border-radius:20px}
+.btn{border-radius:11px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:linear-gradient(135deg,#1f6fbf,#0b4f8f);border-color:transparent;box-shadow:0 6px 16px -8px rgba(24,95,165,.8)}
+.btn.pri:hover{background:linear-gradient(135deg,#2581dc,#0d5aa3)}
+.btn.glow{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#021a33;border:0;font-weight:700;box-shadow:0 10px 30px -10px rgba(34,211,238,.9)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e0f2fe;border:1px solid rgba(186,230,253,.35);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.tbl th{font-size:12px;color:var(--mut);background:var(--card);border-bottom:1px solid var(--line)}
+.tbl td{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.tbl tbody tr{transition:background .12s}.tbl tbody tr:hover{background:light-dark(#f0f7ff,#10263f)}
+.tblsc{border-radius:14px}
+.bt{height:10px;border-radius:10px}.bf{border-radius:10px;background:linear-gradient(90deg,#1f6fbf,#22d3ee)}
+.fm{border-radius:7px;width:24px;height:24px}.fm-V{background:linear-gradient(135deg,#16a34a,#15803d)}.fm-D{background:linear-gradient(135deg,#ef4444,#b91c1c)}.fm-E{background:#64748b}
+.finding{border:0;border-radius:16px;background:light-dark(linear-gradient(110deg,#e0f2fe,#fff 70%),linear-gradient(110deg,#0c2f52,#0b1a2c 70%));padding:16px 20px 16px 56px;position:relative;box-shadow:var(--sh1);color:light-dark(#063a73,#d7ecff)}
+.finding::before{content:"“";position:absolute;left:16px;top:-6px;font:800 64px/1 "Barlow Condensed",Georgia,serif;color:var(--gold)}
+.lede{font-size:17px}
+/* ===== hero ===== */
+.hero2{position:relative;overflow:hidden;border-radius:28px;padding:22px clamp(18px,3vw,38px) 22px;margin-bottom:18px;color:#fff;background:radial-gradient(900px 420px at 78% 30%,#0b6fc2 0%,transparent 60%),linear-gradient(135deg,#021a33 0%,#042C53 45%,#063a73 100%);box-shadow:0 30px 60px -30px rgba(2,26,51,.8)}
+.h2-water{position:absolute;inset:0;opacity:.6;mix-blend-mode:screen;pointer-events:none}.h2-water svg{width:100%;height:100%}
+.h2-top{position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.h2-top .logos{padding:6px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}.h2-top .lg-fpn{height:48px}.h2-top .lg-polo{height:32px}
+.h2-ey{color:#fcd34d;font-weight:600;font-size:14px}
+.h2-live{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#bae6fd;background:rgba(255,255,255,.07);border:1px solid rgba(186,230,253,.25);padding:6px 12px;border-radius:30px}
+.h2-live i{width:8px;height:8px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.h2-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:14px}
+.h2-copy h1{color:#fff;font:800 clamp(40px,5.2vw,72px)/.95 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:-.015em;margin:6px 0 14px}
+.h2-copy h1 span{display:block;background:linear-gradient(90deg,#7dd3fc,#22d3ee 40%,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2-copy .lede{color:#cfe4f8;max-width:54ch}
+.h2-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.h2-pool{perspective:900px}.h2-pool svg{width:100%;height:auto;transform:rotateX(24deg) rotateZ(-6deg) translateY(-4px);filter:drop-shadow(0 26px 30px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(34,211,238,.25));transition:transform .6s ease}
+.hero2:hover .h2-pool svg{transform:rotateX(14deg) rotateZ(-3deg)}
+.h2-pool .ball{animation:boia 4s ease-in-out infinite;transform-origin:262px 112px}
+@keyframes boia{50%{transform:translateY(-6px) rotate(8deg)}}
+.h2-board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.sb{background:rgba(2,26,51,.55);border:1px solid rgba(125,211,252,.22);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:2px;min-width:0}
+.sb-l{font-size:12px;color:#7dd3fc;font-weight:600}
+.sb-v{font:800 clamp(30px,3.2vw,46px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:#fff;text-shadow:0 0 24px rgba(34,211,238,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-v[style]{color:#fff;text-shadow:0 0 22px var(--c)}.sb-v em{font-style:normal;color:#fcd34d;margin:0 6px}
+.sb-name{font-size:clamp(24px,2.3vw,34px)}
+.sb-s{font-size:12.5px;color:#bcd6f2}
+/* placar do jogo */
+.score{position:relative;overflow:hidden;border-radius:26px;padding:26px 18px;background:radial-gradient(600px 300px at 15% 50%,rgba(34,211,238,.22),transparent 60%),radial-gradient(600px 300px at 85% 50%,rgba(250,204,21,.16),transparent 60%),linear-gradient(135deg,#021a33,#063a73);box-shadow:0 30px 60px -32px rgba(2,26,51,.9)}
+.score::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#ef4444 0 14px,#f8fafc 14px 28px,#facc15 28px 42px,#f8fafc 42px 56px);opacity:.7}
+.score .r{font-weight:800;font-size:clamp(56px,9vw,110px);text-shadow:0 0 40px rgba(34,211,238,.35)}
+.score .t .eq{font-size:clamp(30px,4.5vw,52px)}
+/* tabs, drawer, popover */
+.tab{border-radius:10px 10px 0 0}.tab.on{color:var(--ink);border-bottom-color:var(--cyan)}
+#drawer{border-radius:24px 0 0 24px;background:var(--card)}
+#pop{border-radius:14px;box-shadow:var(--sh2)}
+dialog.modal{border-radius:22px}
+.hm td{border-radius:9px}.mx td{border-radius:9px}
+.hl-t{border-radius:20px}
+.legend .lgi{border-radius:20px}
+/* gráficos */
+.fig .grid{stroke:light-dark(#e6edf5,#16304b)}
+.fig .tk{fill:var(--mut)}
+/* entrada suave */
+#view>*{animation:surge .45s ease both}
+#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}#view>*:nth-child(4){animation-delay:.12s}#view>*:nth-child(5){animation-delay:.16s}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.h2-grid{grid-template-columns:1fr}.h2-pool{max-width:420px}.h2-board{grid-template-columns:repeat(2,minmax(0,1fr))}nav.side::after{display:none}}
+@media(max-width:600px){.h2-pool{display:none}.h2-live{margin-left:0}.h2-copy h1{font-size:40px}.sb-v{font-size:28px}.hero2{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.h2-water{display:none}.h2-pool .ball,.h2-live i{animation:none}#view>*{animation:none}}
+@media print{.hero2,.score{box-shadow:none}}
+
+.h2-water{opacity:1;mix-blend-mode:normal}.caus .waves{animation:ondas 14s linear infinite}.caus .ray{animation:raio 7s ease-in-out infinite;transform-origin:top}.caus .r1{animation-delay:-2s}.caus .r2{animation-delay:-4s}.caus .r3{animation-delay:-1s}.caus .r4{animation-delay:-5s}
+@keyframes ondas{to{transform:translateX(200px)}}@keyframes raio{50%{opacity:.35;transform:skewX(4deg)}}
+.phead{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px 26px;border-radius:26px;margin:6px 0 18px;color:#fff;background:radial-gradient(500px 260px at 0% 0%,color-mix(in srgb,var(--tc) 70%,transparent),transparent 70%),linear-gradient(135deg,#021a33,#063a73);box-shadow:0 26px 50px -30px rgba(2,26,51,.85)}
+.phead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--tc),#22d3ee,#fcd34d)}
+.ph-num{font:800 clamp(56px,7vw,96px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);min-width:1.2em;text-align:center}
+.ph-ey{font-size:13px;color:#bae6fd}.ph-ey .eq{color:#fff}.phead h1{color:#fff;font:800 clamp(34px,4.4vw,58px)/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin:4px 0 6px}.phead h1 small{font-size:.5em;color:#7dd3fc}.phead .meta{color:#cfe4f8;margin:0}
+.ph-stats{display:flex;gap:10px}.ph-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(186,230,253,.22);border-radius:16px;padding:10px 16px;text-align:center;min-width:92px;backdrop-filter:blur(6px)}.ph-stats b{display:block;font:800 34px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}.ph-stats span{font-size:12px;color:#bae6fd}
+.score .dot{display:none}
+@media(max-width:900px){.phead{grid-template-columns:auto minmax(0,1fr)}.ph-stats{grid-column:1/-1}}
+@media(max-width:600px){.ph-num{font-size:48px}.ph-stats div{min-width:0;flex:1;padding:8px}}
+@media(prefers-reduced-motion:reduce){.caus .waves,.caus .ray{animation:none}}
+.kpi{padding-bottom:32px}.kpi .kl{display:block;padding-right:4px}.kpi .kl>.src{position:absolute;right:12px;bottom:10px;z-index:1}
+@media(max-width:600px){.sb-name{font-size:22px;white-space:normal}.h2-board{gap:8px}.sb{padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -21904,16 +22013,25 @@ PA.V.dashboard = root => {
   const excA = PA.sum(gA.map(g => g.events.filter(e => e.cod === 4).length));
   const lider = cl[0], melAt = [...cl].sort((a, b) => b.GM / b.J - a.GM / a.J)[0], melDef = [...cl].sort((a, b) => a.GS / a.J - b.GS / b.J)[0];
   root.innerHTML = `
-  <div class="hero"><div>${PA.logos('hero')}<p class="eyebrow">${E(C().competicao)} · Época ${E(C().epoca)} · ${E(C().fase)}</p><h1>Centro de Controlo da Competição</h1><p class="lede">${G.length} jogos na base até à jornada ${ultJ}. ${lider ? `${E(PA.nomeEq(lider.cod))} lidera com ${lider.Pts} pontos` : ''}${P[0] ? `; ${E(P[0].nome)} (${E(P[0].equipa)}) é o melhor marcador com ${P[0].G} golos` : ''}.</p></div>
-  <div class="hero-pic" aria-hidden="true">${PA.V._piscina()}</div></div>
+  <div class="hero2">
+   <div class="h2-water" aria-hidden="true">${PA.V._caustica()}</div>
+   <div class="h2-top">${PA.logos('hero')}<span class="h2-ey">${E(C().competicao)} · Época ${E(C().epoca)} · ${E(C().fase)}</span><span class="h2-live"><i></i>Base atualizada · J${ultJ}</span></div>
+   <div class="h2-grid">
+    <div class="h2-copy"><h1>Centro de Controlo<span>da Competição</span></h1><p class="lede">${G.length} jogos na base até à jornada ${ultJ}. ${lider ? `${E(PA.nomeEq(lider.cod))} lidera com ${lider.Pts} pontos` : ''}${P[0] ? `; ${E(P[0].nome)} (${E(P[0].equipa)}) é o melhor marcador com ${P[0].G} golos` : ''}.</p>
+     <div class="h2-cta"><a class="btn glow" href="#classificacao">Classificação</a><a class="btn ghost" href="#jornada-${ultJ}">Jornada ${ultJ}</a><a class="btn ghost" href="#apresentacao">▶ Apresentar</a></div></div>
+    <div class="h2-pool" aria-hidden="true">${PA.V._piscina()}</div>
+   </div>
+   <div class="h2-board">
+    <div class="sb"><span class="sb-l">Líder</span><b class="sb-v" style="--c:${lider ? PA.corEq(lider.cod) : '#fff'}">${lider ? E(lider.cod) : '—'}</b><span class="sb-s">${lider ? `${lider.Pts} pts · ${lider.V}V ${lider.E}E ${lider.D}D` : ''}</span></div>
+    <div class="sb"><span class="sb-l">Melhor marcador</span><b class="sb-v sb-name">${P[0] ? E(P[0].nome) : '—'}</b><span class="sb-s">${P[0] ? `${P[0].G} golos · ${E(P[0].equipa)}` : ''}</span></div>
+    <div class="sb"><span class="sb-l">Golos por jogo</span><b class="sb-v">${F(tot / (G.length || 1), 1)}</b><span class="sb-s">${F(tot)} golos em ${G.length} jogos</span></div>
+    <div class="sb"><span class="sb-l">Melhor ataque · defesa</span><b class="sb-v">${melAt && melDef && melAt.cod === melDef.cod ? E(melAt.cod) : `${melAt ? E(melAt.cod) : '—'}<em>·</em>${melDef ? E(melDef.cod) : '—'}`}</b><span class="sb-s">${melAt ? F(melAt.GM / melAt.J, 1) : ''} GM · ${melDef ? F(melDef.GS / melDef.J, 1) : ''} GS por jogo</span></div>
+   </div>
+  </div>
   <div class="kpis">
    ${PA.kpi('Última jornada processada', 'J' + ultJ, { src: 'RECONSTRUIDO', sub: 'Jornada não indicada nas atas (campo = 0)' })}
    ${PA.kpi('Jogos na base', F(G.length), { src: 'ATA', drill: 'jogos' })}
    ${PA.kpi('Golos por jogo', F(tot / (G.length || 1), 1), { src: 'CALCULADO', sub: F(tot) + ' golos no total', drill: 'golos', ind: 'IND-102', n: G.length, spark: gpj, delta: gA.length ? { v: +(tot / G.length - totA / gA.length).toFixed(2), fmt: d => F(d, 2), lbl: 'Variação da média face à jornada anterior' } : null })}
-   ${PA.kpi('Equipa líder', lider ? PA.eqTag(lider.cod) : '—', { sub: lider ? `${lider.Pts} pts · ${lider.V}V ${lider.E}E ${lider.D}D` : '', drill: 'lider', ind: 'IND-101', delta: clA.length && lider ? { v: lider.Pts - (clA.find(t => t.cod === lider.cod)?.Pts || 0), maiorMelhor: true, lbl: 'Pontos ganhos na última jornada' } : null })}
-   ${PA.kpi('Melhor marcador', P[0] ? E(P[0].nome) : '—', { src: 'ATA', sub: P[0] ? `${P[0].G} golos · ${E(P[0].equipa)}` : '', drill: 'marcador', ind: 'IND-002', delta: P[0] ? { v: P[0].jogos.filter(r => r.g.jornada === ultJ).reduce((a, r) => a + r.golos, 0), maiorMelhor: true, lbl: 'Golos na última jornada' } : null })}
-   ${PA.kpi('Melhor ataque', melAt ? E(melAt.cod) : '—', { sub: melAt ? F(melAt.GM / melAt.J, 1) + ' GM/jogo' : '' })}
-   ${PA.kpi('Melhor defesa', melDef ? E(melDef.cod) : '—', { sub: melDef ? F(melDef.GS / melDef.J, 1) + ' GS/jogo' : '' })}
    ${PA.kpi('Exclusões por jogo', F(exc / (G.length || 1), 1), { src: 'ATA', sub: F(exc) + ' exclusões registadas', drill: 'exc', ind: 'IND-007', spark: epj, delta: gA.length ? { v: +(exc / G.length - excA / gA.length).toFixed(2), fmt: d => F(d, 2), lbl: 'Variação face à jornada anterior' } : null })}
    ${PA.kpi('Atas importadas', F(ALL.filter(g => g.ativo).length), { src: 'ATA' })}
    ${PA.kpi('Atas validadas', F(val), { src: 'MANUAL', sem: val ? 'verde' : 'amarelo' })}
@@ -21956,7 +22074,15 @@ PA.V.dashboard = root => {
     exc: () => PA.drill({ titulo: 'Exclusões', valor: exc, indicador: 'IND-007', fonte: 'ATA', eventos: G.flatMap(g => g.events.filter(e => e.cod === 4).map(e => ({ g, e }))) }),
   });
 };
-PA.V._piscina = () => `<svg viewBox="0 0 320 200"><defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b86d6"/><stop offset="1" stop-color="#0b4f8f"/></linearGradient></defs><rect x="8" y="22" width="304" height="160" rx="10" fill="url(#agua)"/><rect x="8" y="22" width="304" height="160" rx="10" fill="none" stroke="#042C53" stroke-width="4"/>${[0, 1, 2, 3, 4].map(i => `<path d="M20 ${50 + i * 30} q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" fill="none" stroke="#7fc3ff" stroke-opacity=".35" stroke-width="2"/>`).join('')}<line x1="160" y1="22" x2="160" y2="182" stroke="#fff" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/><line x1="48" y1="22" x2="48" y2="182" stroke="#e11d48" stroke-width="2" opacity=".75"/><line x1="272" y1="22" x2="272" y2="182" stroke="#e11d48" stroke-width="2" opacity=".75"/><line x1="70" y1="22" x2="70" y2="182" stroke="#facc15" stroke-width="2" opacity=".8"/><line x1="250" y1="22" x2="250" y2="182" stroke="#facc15" stroke-width="2" opacity=".8"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M8 84 h-0 M8 84 h16 v32 h-16"/><path d="M312 84 h-16 v32 h16"/></g><circle cx="198" cy="88" r="13" fill="#facc15" stroke="#BA7517" stroke-width="2"/><path d="M186 88 q12 -8 24 0 M198 75 q-6 13 0 26" stroke="#BA7517" stroke-width="1.6" fill="none"/><ellipse cx="198" cy="116" rx="22" ry="4" fill="#042C53" opacity=".35"/></svg>`;
+PA.V._caustica = () => `<svg class="caus" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="cg" cx=".75" cy=".35" r=".6"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".22"/><stop offset="1" stop-color="#e0f2fe" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="500" fill="url(#cg)"/>${[0, 1, 2, 3, 4].map(i => `<path class="ray r${i}" d="M${560 + i * 120} -20 L${500 + i * 150} 520 L${540 + i * 150} 520 L${580 + i * 120} -20Z" fill="url(#ray)"/>`).join('')}<g class="waves">${Array.from({ length: 9 }, (_, i) => `<path d="M-200 ${70 + i * 52} ${Array.from({ length: 16 }, (_, k) => `q 50 ${i % 2 ? -14 : 14} 100 0`).join(' ')}" fill="none" stroke="#bae6fd" stroke-opacity="${(.05 + (i % 3) * .035).toFixed(3)}" stroke-width="${1.2 + (i % 3) * .6}"/>`).join('')}</g></svg>`;
+PA.V._piscina = () => `<svg viewBox="0 0 420 260"><defs><linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#0b6fc2"/><stop offset="1" stop-color="#063a73"/></linearGradient><radialGradient id="pl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="rope" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#f8fafc"/></pattern><pattern id="ropeR" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#ef4444"/></pattern><pattern id="ropeY" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#facc15"/></pattern></defs>
+<rect x="14" y="14" width="392" height="232" rx="18" fill="#021a33"/><rect x="24" y="24" width="372" height="212" rx="12" fill="url(#pw)"/><rect x="24" y="24" width="372" height="212" rx="12" fill="url(#pl)"/>
+${[0, 1, 2, 3, 4, 5].map(i => `<path d="M30 ${50 + i * 34} q 24 -7 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0" fill="none" stroke="#bae6fd" stroke-opacity=".28" stroke-width="2"/>`).join('')}
+<rect x="24" y="22" width="372" height="6" fill="url(#rope)"/><rect x="24" y="232" width="372" height="6" fill="url(#rope)"/>
+<rect x="62" y="24" width="4" height="212" fill="url(#ropeR)" opacity=".95"/><rect x="354" y="24" width="4" height="212" fill="url(#ropeR)" opacity=".95"/><rect x="104" y="24" width="4" height="212" fill="url(#ropeY)" opacity=".95"/><rect x="312" y="24" width="4" height="212" fill="url(#ropeY)" opacity=".95"/>
+<line x1="210" y1="24" x2="210" y2="236" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 7" opacity=".7"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M24 104 h22 v52 h-22"/><path d="M396 104 h-22 v52 h22"/></g><g stroke="#fff" stroke-opacity=".35" stroke-width="1"><path d="M24 112 h18 M24 120 h18 M24 128 h18 M24 136 h18 M24 144 h18 M396 112 h-18 M396 120 h-18 M396 128 h-18 M396 136 h-18 M396 144 h-18"/></g>
+<ellipse cx="262" cy="150" rx="30" ry="7" fill="#021a33" opacity=".35"/><g class="ball"><circle cx="262" cy="112" r="17" fill="#fde047" stroke="#ca8a04" stroke-width="2.4"/><path d="M246 112 q16 -11 32 0 M262 95 q-8 17 0 34 M249 102 q13 7 26 0" stroke="#ca8a04" stroke-width="2" fill="none"/><circle cx="256" cy="105" r="4" fill="#fff" opacity=".7"/></g></svg>`;
 
 PA.V._tabClass = (cl, curto) => `<div class="scroll"><table class="tbl clas"><thead><tr><th class="n">#</th><th>Equipa</th><th class="n">J</th><th class="n">V</th><th class="n">E</th><th class="n">D</th>${curto ? '' : '<th class="n">GM</th><th class="n">GS</th>'}<th class="n">Dif</th><th class="n">Pts</th>${curto ? '' : '<th>Forma</th>'}</tr></thead><tbody>${cl.map(t => `<tr><td class="n">${t.pos}</td><td>${PA.eqTag(t.cod)} <span class="mut sm-hide">${E(PA.nomeEq(t.cod) !== t.cod ? PA.nomeEq(t.cod) : '')}</span></td><td class="n">${t.J}</td><td class="n">${t.V}</td><td class="n">${t.E}</td><td class="n">${t.D}</td>${curto ? '' : `<td class="n">${t.GM}</td><td class="n">${t.GS}</td>`}<td class="n">${t.GM - t.GS > 0 ? '+' : ''}${t.GM - t.GS}</td><td class="n"><b>${t.Pts}</b></td>${curto ? '' : `<td>${formaTag(t.forma)}</td>`}</tr>`).join('')}</tbody></table></div>`;
 
@@ -21984,7 +22110,7 @@ PA.V.classificacao = root => {
   const G = PA.UI.games, cl = PA.Engine.classificacao(G), J = Math.max(0, ...G.map(g => g.jornada));
   const pts = {}; for (let j = 1; j <= J; j++) PA.Engine.classificacao(G, j).forEach(t => (pts[t.cod] = pts[t.cod] || [])[j - 1] = t.Pts);
   root.innerHTML = `<h1>Classificação</h1><p class="lede">${E(PA.UI.universoTxt())}. Pontos ${PA.src('CALCULADO')} segundo a configuração da época (V=${C().pontos.v}, E=${C().pontos.e}, D=${C().pontos.d}); desempate: ${C().desempates.map(PA.V._critTxt).join(' → ')}.</p>
-  ${sec('Tabela', PA.V._tabClass(cl) + `<div class="split"><div>${PA.Charts.barras(cl.map(t => ({ l: t.cod, v: t.Pts })), {})}</div><div><h4>Diferença para o líder e para o seguinte</h4><table class="tbl sm"><tbody>${cl.map((t, i) => `<tr><td>${t.pos}º ${PA.eqTag(t.cod)}</td><td class="n">${i ? '−' + (cl[0].Pts - t.Pts) + ' do líder' : 'Líder'}</td><td class="n">${i ? (cl[i - 1].Pts - t.Pts) + ' p/ ' + cl[i - 1].cod : ''}</td></tr>`).join('')}</tbody></table></div></div>`, { acoes: fav('vista', 'classificacao', 'Classificação') })}
+  ${sec('Tabela', PA.V._tabClass(cl) + `<div class="split"><div>${PA.Charts.barras(cl.map(t => ({ l: t.cod, v: t.Pts })), {})}</div><div><h4>Diferença para o líder e para o seguinte</h4><table class="tbl sm"><tbody>${cl.map((t, i) => `<tr><td>${t.pos}º ${PA.eqTag(t.cod)}</td><td class="n">${i ? (cl[0].Pts - t.Pts ? '−' + (cl[0].Pts - t.Pts) + ' do líder' : 'igual ao líder') : 'Líder'}</td><td class="n">${i ? (cl[i - 1].Pts - t.Pts) + ' p/ ' + cl[i - 1].cod : ''}</td></tr>`).join('')}</tbody></table></div></div>`, { acoes: fav('vista', 'classificacao', 'Classificação') })}
   <div class="grid2">${sec('Posição por jornada', fig('cl-evo', 320) + '<p class="mut">Passe o rato ou clique numa equipa (ou na legenda) para a destacar.</p>')}${sec('Pontos por jornada (acumulado)', fig('cl-pts', 320))}</div>
   ${sec('Forma jogo a jogo (diferença de golos)', PA.Charts.mapaCalor(G, cl))}
   ${sec('Confrontos diretos', PA.Charts.matriz(G, cl))}
@@ -22098,7 +22224,8 @@ PA.V.equipa = (root, cod) => {
   const best = ord.reduce((b, g) => { const s = g.home === cod ? 0 : 1, d = g.score[s] - g.score[1 - s]; return !b || d > b.d ? { g, d } : b; }, null);
   const worst = ord.reduce((b, g) => { const s = g.home === cod ? 0 : 1, d = g.score[s] - g.score[1 - s]; return !b || d < b.d ? { g, d } : b; }, null);
   let seqV = 0, bestV = 0, seqSV = 0, bestSV = 0; ord.forEach(g => { const r = PA.Engine.resultadoDe(g, g.home === cod ? 0 : 1); seqV = r === 'V' ? seqV + 1 : 0; bestV = Math.max(bestV, seqV); seqSV = r !== 'V' ? seqSV + 1 : 0; bestSV = Math.max(bestSV, seqSV); });
-  root.innerHTML = `<div class="crumbs"><a href="#equipas">Equipas</a> / ${E(cod)}</div><h1>${E(PA.nomeEq(cod))} <small class="mut">${E(cod)}</small></h1><div class="acts">${fav('equipa', cod, cod)}<button class="btn pri" id="eq-rel">Relatório da equipa</button></div>
+  root.innerHTML = `<div class="crumbs"><a href="#equipas">Equipas</a> / ${E(cod)}</div>
+  <div class="phead" style="--tc:${PA.corEq(cod)}"><div class="ph-num">${t.pos}º</div><div class="ph-main"><span class="ph-ey">${E(C().competicao)} · ${E(C().epoca)}</span><h1>${E(PA.nomeEq(cod))}${PA.nomeEq(cod) !== cod ? ` <small>${E(cod)}</small>` : ''}</h1><p class="meta">${formaTag(t.forma)}</p></div><div class="ph-stats"><div><b>${t.Pts}</b><span>pontos</span></div><div><b>${t.GM}–${t.GS}</b><span>golos</span></div><div><b>${t.GM - t.GS > 0 ? '+' : ''}${t.GM - t.GS}</b><span>saldo</span></div></div></div><div class="acts">${fav('equipa', cod, cod)}<button class="btn pri" id="eq-rel">Relatório da equipa</button></div>
   <div class="kpis">${PA.kpi('Posição', t.pos + 'º', { sub: t.Pts + ' pontos', ind: 'IND-101', delta: (() => { const J = Math.max(...G.map(g => g.jornada)); const a = J > 1 ? PA.Engine.classificacao(G, J - 1).find(x => x.cod === cod) : null; return a ? { v: a.pos - t.pos, maiorMelhor: true, fmt: d => Math.abs(d) + ' lugar(es)', lbl: 'Variação de posição face à jornada anterior' } : null; })() })}${PA.kpi('V / E / D', `${t.V}/${t.E}/${t.D}`, { src: 'ATA', sub: PA.pct(t.V / t.J, 0) + ' vitórias' })}${PA.kpi('Golos marcados/jogo', F(t.GM / t.J, 1), { src: 'ATA', sub: t.GM + ' no total', drill: 'gm', ind: 'IND-102', n: t.J, cmp: { v: t.GM / t.J, media: comp.gm } })}${PA.kpi('Golos sofridos/jogo', F(t.GS / t.J, 1), { src: 'ATA', sub: t.GS + ' no total', n: t.J, cmp: { v: t.GS / t.J, media: comp.gs, maiorMelhor: false } })}${PA.kpi('Saldo', (t.GM - t.GS > 0 ? '+' : '') + (t.GM - t.GS), { sub: F((t.GM - t.GS) / t.J, 1) + ' por jogo' })}${PA.kpi('Casa', `${t.casa.V}V ${t.casa.E}E ${t.casa.D}D`, { src: 'ATA', sub: `${t.casa.GM}-${t.casa.GS}` })}${PA.kpi('Fora', `${t.fora.V}V ${t.fora.E}E ${t.fora.D}D`, { src: 'ATA', sub: `${t.fora.GM}-${t.fora.GS}` })}${PA.kpi('Exclusões / jogo', F(t.exc / t.J, 1), { src: 'ATA', ind: 'IND-007', n: t.J, cmp: { v: t.exc / t.J, media: comp.exc, maiorMelhor: false } })}${PA.kpi('Superioridade (reconstr.)', PA.pct(sup.opp ? sup.gCod2 / sup.opp : null, 0), { src: 'RECONSTRUIDO', sub: `${sup.gCod2} golos cód. 2 / ${sup.opp} exclusões adv.`, drill: 'sup' })}</div>
   <div class="grid2">${sec('Resultados', `<ul class="res">${ord.map(g => { const s = g.home === cod ? 0 : 1, r = PA.Engine.resultadoDe(g, s); return `<li><a href="#jogo-${g.id}"><span class="d">J${g.jornada} · ${PA.dateTxt(g.data)} · ${s ? 'fora' : 'casa'}</span><span class="m"><span class="fm fm-${r}">${r}</span> ${E(PA.jogoTxt(g))}</span></a></li>`; }).join('')}</ul><ul class="facts"><li>Maior vitória/melhor resultado: ${best ? E(PA.jogoTxt(best.g)) : '—'}</li><li>Pior resultado: ${worst ? E(PA.jogoTxt(worst.g)) : '—'}</li><li>Maior série de vitórias: ${bestV} · maior série sem vencer: ${bestSV}</li><li>Jogos decididos por 1 golo: ${t.um}</li></ul>`)}
   ${sec('Golos por período ' + PA.src('ATA'), PA.Charts.divergente(t.per.map((p, i) => ({ l: 'Saldo P' + (i + 1), v: p.GM - p.GS, cor: PA.corEq(cod) }))) + fig('eq-per', 230) + `<table class="tbl sm"><thead><tr><th></th>${t.per.map((_, i) => `<th class="n">P${i + 1}</th>`).join('')}</tr></thead><tbody><tr><td>GM</td>${t.per.map(p => `<td class="n">${p.GM}</td>`).join('')}</tr><tr><td>GS</td>${t.per.map(p => `<td class="n">${p.GS}</td>`).join('')}</tr><tr><td>Saldo</td>${t.per.map(p => `<td class="n">${p.GM - p.GS > 0 ? '+' : ''}${p.GM - p.GS}</td>`).join('')}</tr><tr><td>Períodos V/E/D</td>${t.per.map(p => `<td class="n">${p.V}/${p.E}/${p.D}</td>`).join('')}</tr></tbody></table>`)}</div>
@@ -22158,7 +22285,8 @@ PA.V.jogador = (root, slug) => {
   const rel = PA.Store.relatorios.flatMap(r => (r.linhas || []).filter(l => l.pid === J.pid && l.classe !== 'NÃO IDENTIFICADO').map(l => ({ ...l, rel: r })));
   const NP = C().periodos;
   const corrV = PA.corr(ord.map(r => r.golos), ord.map(r => r.r === 'V' ? 1 : 0));
-  root.innerHTML = `<div class="crumbs"><a href="#jogadores">Jogadores</a> / ${E(J.nome)}</div><h1>${E(J.nome)}</h1><p class="meta">${[...J.equipas].map(PA.eqTag).join(' ')} · Licença ${E(J.licenca || 'n/d')} · Nº ${[...J.nums].join(', ')} ${J.capitao ? '· Capitão em ' + J.capitao + ' jogo(s)' : ''} ${[...J.nomes].length > 1 ? `· Grafias: ${[...J.nomes].map(E).join(' / ')}` : ''}</p>
+  root.innerHTML = `<div class="crumbs"><a href="#jogadores">Jogadores</a> / ${E(J.nome)}</div>
+  <div class="phead" style="--tc:${PA.corEq([...J.equipas][0])}"><div class="ph-num">${[...J.nums].join('·')}</div><div class="ph-main"><span class="ph-ey">${[...J.equipas].map(PA.eqTag).join(' ')} ${E(PA.nomeEq([...J.equipas][0]) !== [...J.equipas][0] ? PA.nomeEq([...J.equipas][0]) : '')}</span><h1>${E(J.nome)}</h1><p class="meta">Licença ${E(J.licenca || 'n/d')} ${J.capitao ? '· Capitão em ' + J.capitao + ' jogo(s)' : ''} ${[...J.nomes].length > 1 ? `· Grafias: ${[...J.nomes].map(E).join(' / ')}` : ''}</p></div><div class="ph-stats"><div><b>${J.G}</b><span>golos</span></div><div><b>${F(J.media, 1)}</b><span>por jogo</span></div><div><b>${rank('G')}º</b><span>ranking</span></div></div></div>
   <div class="acts">${fav('jogador', slug, J.nome)}<button class="btn pri" id="jg-rel">Relatório do jogador</button></div>
   <div class="kpis">${PA.kpi('Jogos registados', J.n, { src: 'ATA', sub: 'Utilização efetiva não determinável pela ata' })}${PA.kpi('Golos', J.G, { src: 'ATA', sub: `${rank('G')}º no ranking`, drill: 'g', ind: 'IND-002', n: J.n })}${PA.kpi('Golos/jogo', F(J.media, 2), { sub: 'mediana ' + F(J.mediana, 1) + ' · máx. ' + J.max, ind: 'IND-003', n: J.n, cmp: (() => { const eq = all.filter(p => p.n >= 3 && [...p.equipas].some(e => J.equipas.has(e)) && p.G > 0); return { v: J.media, media: PA.mean(eq.map(p => p.media)), ref: 'equipa', fmt: x => F(x, 2) }; })() })}${PA.kpi('% golos da equipa', PA.pct(J.pctEq, 0), { sub: 'nos jogos em que constou', ind: 'IND-004' })}${PA.kpi('Regularidade', PA.pct(J.freq, 0), { sub: 'jogos com golo · CV ' + F(J.cv, 2) })}${PA.kpi('Exclusões', J.exc, { src: 'ATA', sub: F(J.excJ, 2) + '/jogo · ' + J.tresF + ' jogo(s) com 3 faltas', drill: 'e', ind: 'IND-007', n: J.n })}${PA.kpi('Impacto*', F(J.impacto, 1), { sub: 'Índice configurável, não oficial', drill: 'imp', ind: 'IND-011' })}</div>
   ${sec('Perfil em percentis', PA.perfilPercentil(J, all))}
@@ -22167,7 +22295,7 @@ PA.V.jogador = (root, slug) => {
   ${sec('Por adversário', `<table class="tbl sm"><thead><tr><th>Adversário</th><th class="n">Jogos</th><th class="n">Golos</th><th class="n">G/J</th></tr></thead><tbody>${Object.entries(opp).map(([k, v]) => `<tr><td>${PA.eqTag(k)}</td><td class="n">${v.j}</td><td class="n">${v.g}</td><td class="n">${F(v.g / v.j, 1)}</td></tr>`).join('')}</tbody></table>`)}</div>
   ${sec('Jogo a jogo', `<div class="scroll"><table class="tbl sm"><thead><tr><th>J</th><th>Data</th><th>Jogo</th><th>Local</th><th>Res.</th><th class="n">Nº</th><th class="n">Golos</th><th class="n">Exc.</th><th class="n">Pen.</th><th>Faltas</th></tr></thead><tbody>${ord.map(r => `<tr><td>${r.g.jornada}</td><td>${PA.dateTxt(r.g.data)}</td><td><a href="#jogo-${r.g.id}">${E(PA.jogoTxt(r.g))}</a></td><td>${r.casa ? 'Casa' : 'Fora'}</td><td><span class="fm fm-${r.r}">${r.r}</span></td><td class="n">${r.num}</td><td class="n">${r.golos}</td><td class="n">${r.exc}</td><td class="n">${r.pen}</td><td>${r.faltas >= 3 ? '<span class="pill red">3F</span>' : r.faltas}</td></tr>`).join('')}</tbody></table></div>`)}
   ${sec('Scouting complementar ' + PA.src('RELATORIO'), rel.length ? `<table class="tbl sm"><thead><tr><th>Relatório</th><th>Jogo</th><th>Métrica</th><th class="n">Valor</th><th>Classificação</th></tr></thead><tbody>${rel.flatMap(l => Object.entries(l.metricas || {}).map(([m, v]) => `<tr><td>${E(l.rel.nome)}</td><td>${E(l.jogoTxt || '')}</td><td>${E(m)}</td><td class="n">${E(v)}</td><td>${PA.nivelTag(l.classe)}</td></tr>`)).join('')}</tbody></table>` : nd('Remates, assistências, defesas, posse, etc. não existem na ata. Importe relatórios de scouting para enriquecer.'))}`;
-  PA.Charts.linhas(PA.$('#jg-evo'), { xs: ord.map(r => 'J' + r.g.jornada), series: [{ nome: 'Golos', cor: PA.corEq([...J.equipas][0]), pontos: ord.map((r, i) => ({ i, y: r.golos })) }, { nome: 'Média móvel', cor: 'var(--gold)', pontos: mm.map((y, i) => ({ i, y: +y.toFixed(2) })) }], onClick: (s, i) => location.hash = 'jogo-' + ord[i].g.id });
+  PA.Charts.linhas(PA.$('#jg-evo'), { xs: ord.map(r => 'J' + r.g.jornada), series: [{ nome: 'Golos', cor: PA.corEq([...J.equipas][0]), pontos: ord.map((r, i) => ({ i, y: r.golos })) }, { nome: 'Média móvel', cor: '#64748b', pontos: mm.map((y, i) => ({ i, y: +y.toFixed(2) })) }], onClick: (s, i) => location.hash = 'jogo-' + ord[i].g.id });
   PA.Charts.colunas(PA.$('#jg-per'), { cats: Array.from({ length: NP }, (_, i) => 'P' + (i + 1)), series: [{ nome: 'Golos', v: Array.from({ length: NP }, (_, i) => J.Gp[i] || 0), cor: PA.corEq([...J.equipas][0]) }] });
   PA.$('#jg-rel').onclick = () => { PA.UI.relPedido = { tipo: 'jogador', ref: slug }; location.hash = 'gerador'; };
   const W = C().impacto;
@@ -23139,7 +23267,7 @@ PA.Ins = {
     const ld = cl[0], s2 = cl[1], at = [...cl].sort((a, b) => b.GM / b.J - a.GM / a.J)[0], df = [...cl].sort((a, b) => a.GS / a.J - b.GS / b.J)[0];
     const top = [...P].sort((a, b) => b.G - a.G)[0];
     const f = {
-      classificacao: () => `${ld.cod} lidera com ${ld.Pts} pontos (${ld.V}V ${ld.E}E ${ld.D}D)${s2 ? `, ${ld.Pts - s2.Pts === 0 ? 'igualado com' : (ld.Pts - s2.Pts) + ' à frente de'} ${s2.cod}` : ''}. ${at.cod} tem o melhor ataque (${F(at.GM / at.J, 1)} golos/jogo) e ${df.cod} a melhor defesa (${F(df.GS / df.J, 1)} sofridos/jogo).`,
+      classificacao: () => `${ld.cod} lidera com ${ld.Pts} pontos (${ld.V}V ${ld.E}E ${ld.D}D)${s2 ? `, ${ld.Pts - s2.Pts === 0 ? 'igualado com' : (ld.Pts - s2.Pts) + ' à frente de'} ${s2.cod}` : ''}. ${at.cod === df.cod ? `${at.cod} tem o melhor ataque (${F(at.GM / at.J, 1)} golos/jogo) e a melhor defesa (${F(df.GS / df.J, 1)} sofridos/jogo).` : `${at.cod} tem o melhor ataque (${F(at.GM / at.J, 1)} golos/jogo) e ${df.cod} a melhor defesa (${F(df.GS / df.J, 1)} sofridos/jogo).`}`,
       equipas: () => `${at.cod} marca mais (${F(at.GM / at.J, 1)}/jogo) e ${df.cod} sofre menos (${F(df.GS / df.J, 1)}/jogo). ${cl.filter(t => t.D === 0).map(t => t.cod).join(', ') || 'Nenhuma equipa'} ${cl.filter(t => t.D === 0).length === 1 ? 'continua' : 'continuam'} sem derrotas.`,
       jogadores: () => top ? `${top.nome} (${top.equipa}) lidera com ${top.G} golos em ${top.n} jogos (${F(top.media, 1)}/jogo). ${P.filter(p => p.G > 0).length} atletas já marcaram.` : '',
       disciplina: () => { const t = [...cl].sort((a, b) => b.exc / b.J - a.exc / a.J); const p = [...P].sort((a, b) => b.exc - a.exc)[0]; return `${t[0].cod} é a equipa mais excluída (${F(t[0].exc / t[0].J, 1)}/jogo) e ${t[t.length - 1].cod} a menos (${F(t[t.length - 1].exc / t[t.length - 1].J, 1)}/jogo). ${p ? `${p.nome} soma ${p.exc} exclusões.` : ''}`; },
